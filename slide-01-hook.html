@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 01 — Hook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    background: #0D0D0D;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform-origin: top left;
+  }
+
+  /* Radial glow */
+  .slide-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 65% 55% at 50% 52%, rgba(201,168,76,0.07) 0%, transparent 68%);
+    pointer-events: none;
+  }
+
+  /* Corner brackets */
+  .corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-color: rgba(201,168,76,0.45);
+    border-style: solid;
+  }
+  .corner-tl { top: 44px; left: 44px; border-width: 1px 0 0 1px; }
+  .corner-tr { top: 44px; right: 44px; border-width: 1px 1px 0 0; }
+  .corner-bl { bottom: 44px; left: 44px; border-width: 0 0 1px 1px; }
+  .corner-br { bottom: 44px; right: 44px; border-width: 0 1px 1px 0; }
+
+  /* Slide number */
+  .slide-num {
+    position: absolute;
+    top: 54px;
+    right: 108px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    color: rgba(201,168,76,0.45);
+    text-transform: uppercase;
+  }
+
+  .slide-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 0 96px;
+  }
+
+  /* Brand mark */
+  .brand-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 20px;
+  }
+
+  .brand-rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 180px;
+  }
+  .rule-line { flex: 1; height: 0.5px; background: rgba(201,168,76,0.35); }
+  .rule-diamond { width: 5px; height: 5px; background: #C9A84C; transform: rotate(45deg); flex-shrink: 0; }
+
+  /* Main hook headline */
+  .hook {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 60px;
+    line-height: 1;
+  }
+
+  .hook-line-sm {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 82px;
+    font-weight: 300;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  .hook-line-lg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 154px;
+    font-weight: 600;
+    color: #C9A84C;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  /* Sub-hook */
+  .sub-rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 180px;
+    margin-bottom: 48px;
+  }
+
+  .sub-hook {
+    font-family: 'Jost', sans-serif;
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: rgba(240, 235, 224, 0.72);
+  }
+</style>
+</head>
+<body>
+
+<div class="slide" id="slide">
+  <div class="slide-glow"></div>
+
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="slide-num">01 / 08</div>
+
+  <div class="slide-inner">
+
+    <!-- Brand mark -->
+    <div class="brand-mark">
+      <div class="brand-name">Prabh&nbsp;Gill</div>
+      <div class="brand-rule">
+        <div class="rule-line"></div>
+        <div class="rule-diamond"></div>
+        <div class="rule-line"></div>
+      </div>
+    </div>
+
+    <!-- Hook headline -->
+    <div class="hook">
+      <div class="hook-line-sm">I build brands</div>
+      <div class="hook-line-lg">2× faster</div>
+      <div class="hook-line-sm">using AI.</div>
+    </div>
+
+    <!-- Sub-hook -->
+    <div class="sub-rule">
+      <div class="rule-line"></div>
+      <div class="rule-diamond"></div>
+      <div class="rule-line"></div>
+    </div>
+
+    <div class="sub-hook">Here's exactly how&nbsp;👇</div>
+
+  </div>
+</div>
+
+<script>
+  function scaleSlide() {
+    const slide = document.getElementById('slide');
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080) * 0.93;
+    const offsetX = (window.innerWidth - 1080 * s) / 2;
+    const offsetY = (window.innerHeight - 1080 * s) / 2;
+    slide.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${s})`;
+  }
+  scaleSlide();
+  window.addEventListener('resize', scaleSlide);
+</script>
+
+</body>
+</html>
